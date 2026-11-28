@@ -48,39 +48,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Pricing: cursor spotlight, delivery-day ticks, price count-up
-  var plansMotion = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  document.querySelectorAll('.plan').forEach(function (plan) {
-    plan.querySelectorAll('.plan-days i').forEach(function (d, i) { d.style.setProperty('--d', i); });
-    var inner = plan.querySelector('.plan-inner');
-    if (inner && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      inner.addEventListener('pointermove', function (e) {
-        var r = inner.getBoundingClientRect();
-        inner.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        inner.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
-    }
-  });
-  var nums = document.querySelectorAll('.plan-num[data-count]');
-  if (plansMotion && nums.length && 'IntersectionObserver' in window) {
-    var countIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        countIO.unobserve(entry.target);
-        var node = entry.target, target = parseInt(node.getAttribute('data-count'), 10), t0 = null;
-        node.style.minWidth = node.offsetWidth + 'px';
-        function tick(t) {
-          if (!t0) t0 = t;
-          var p = Math.min((t - t0) / 1100, 1), eased = 1 - Math.pow(1 - p, 3);
-          node.textContent = String(Math.round(target * eased));
-          if (p < 1) requestAnimationFrame(tick); else node.textContent = String(target);
-        }
-        requestAnimationFrame(tick);
-      });
-    }, { threshold: 0.6 });
-    nums.forEach(function (n) { countIO.observe(n); });
-  }
-
   // Enquiry form: progress bar and completed-field markers (visual only)
   if (form) {
     var required = Array.prototype.slice.call(form.querySelectorAll('[required]'));
