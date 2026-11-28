@@ -54,5 +54,24 @@ window.IWB_APPS = [
         alt: "Three phone screens showing a patient profile, a dental chart and the doctors' day calendar"
       }
     ]
+  },
+  {
+    name: 'IWB CRM',
+    category: 'Agency CRM \u00b7 Internal tool',
+    description: 'Our own client and billing workspace: clients, sales pipeline, invoices, domain and hosting renewals, income tracking and team roles in one place.',
+    platforms: ['Clients & pipeline', 'Invoicing', 'Renewals', 'Team roles'],
+    background: '#E7EEF9',
+    screens: [
+      { image: 'assets/apps/iwb-crm-dashboard.webp', title: 'Dashboard', caption: 'Clients, collections, outstanding budget, renewals and cash flow at a glance.', alt: 'IWB CRM dashboard with key totals, a six-month cash flow chart, pipeline stages and upcoming renewals' },
+      { image: 'assets/apps/iwb-crm-clients.webp', title: 'Clients', caption: 'Every client with services, stage, budget, payments and next renewal.', alt: 'Client list showing services, project stage, budget, paid and remaining amounts and next renewal' },
+      { image: 'assets/apps/iwb-crm-client-profile.webp', title: 'Client profile', caption: 'Contact details, services, payments, hosting and domains for each client.', alt: 'Client profile panel with budget, paid and remaining amounts, details, services and hosting and domains' },
+      { image: 'assets/apps/iwb-crm-pipeline.webp', title: 'Sales pipeline', caption: 'Deals move from new lead to launch on a drag-and-drop board.', alt: 'Kanban pipeline with deals in New Lead, Discovery, Quotation and Deposit columns' },
+      { image: 'assets/apps/iwb-crm-invoices.webp', title: 'Invoices', caption: 'Invoiced, paid, unpaid and overdue totals with status filters.', alt: 'Invoice list with totals for invoiced, paid, unpaid and overdue, and each invoice status' },
+      { image: 'assets/apps/iwb-crm-invoice.webp', title: 'Branded invoice', caption: 'Print or save as PDF, send on WhatsApp or email, and record payments.', alt: 'Branded IWB invoice marked partially paid, with line items, total and balance due' },
+      { image: 'assets/apps/iwb-crm-renewals.webp', title: 'Renewals', caption: 'Domains, hosting and care plans grouped by due date, with WhatsApp reminders.', alt: 'Renewals list grouped into overdue, due in 7 days and due in 30 days' },
+      { image: 'assets/apps/iwb-crm-billing.webp', title: 'Billing tracker', caption: 'Income against expenses, net profit and who still owes.', alt: 'Billing tracker with income, invoiced, expenses and net profit totals, an income versus expenses chart and outstanding balances' },
+      { image: 'assets/apps/iwb-crm-team.webp', title: 'Team', caption: 'Users with roles and permissions for sales, accounting and more.', alt: 'Team list with members, roles, status and last sign-in' },
+      { image: 'assets/apps/iwb-crm-sign-in.webp', title: 'Sign in', caption: 'Secure sign-in to the IWB client and billing workspace.', alt: 'IWB CRM sign-in screen with the IWB logo, email and password fields' }
+    ]
   }
 ];
