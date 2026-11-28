@@ -48,6 +48,60 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Pricing: cursor spotlight, delivery-day ticks, price count-up
+  var plansMotion = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  document.querySelectorAll('.plan').forEach(function (plan) {
+    plan.querySelectorAll('.plan-days i').forEach(function (d, i) { d.style.setProperty('--d', i); });
+    var inner = plan.querySelector('.plan-inner');
+    if (inner && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      inner.addEventListener('pointermove', function (e) {
+        var r = inner.getBoundingClientRect();
+        inner.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        inner.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    }
+  });
+  var nums = document.querySelectorAll('.plan-num[data-count]');
+  if (plansMotion && nums.length && 'IntersectionObserver' in window) {
+    var countIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        countIO.unobserve(entry.target);
+        var node = entry.target, target = parseInt(node.getAttribute('data-count'), 10), t0 = null;
+        node.style.minWidth = node.offsetWidth + 'px';
+        function tick(t) {
+          if (!t0) t0 = t;
+          var p = Math.min((t - t0) / 1100, 1), eased = 1 - Math.pow(1 - p, 3);
+          node.textContent = String(Math.round(target * eased));
+          if (p < 1) requestAnimationFrame(tick); else node.textContent = String(target);
+        }
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.6 });
+    nums.forEach(function (n) { countIO.observe(n); });
+  }
+
+  // Enquiry form: progress bar and completed-field markers (visual only)
+  if (form) {
+    var required = Array.prototype.slice.call(form.querySelectorAll('[required]'));
+    var bar = form.querySelector('.form-progress');
+    var updateProgress = function () {
+      var done = 0;
+      required.forEach(function (f) {
+        var ok = f.value.trim() !== '' && f.checkValidity();
+        if (ok) done++;
+        var wrap = f.closest('.field');
+        if (wrap) wrap.classList.toggle('done', ok);
+      });
+      if (bar) bar.style.setProperty('--fp', required.length ? done / required.length : 0);
+      form.querySelectorAll('select').forEach(function (sel) { sel.classList.toggle('is-empty', !sel.value); });
+    };
+    form.addEventListener('input', updateProgress);
+    form.addEventListener('change', updateProgress);
+    document.querySelectorAll('[data-plan]').forEach(function (b) { b.addEventListener('click', updateProgress); });
+    updateProgress();
+  }
+
   // Subtle reveal on scroll; content is visible if JS or observers are unavailable
   var targets = document.querySelectorAll('.section-head, .work-card, .service, .step, .plan, .about > *, .contact-grid > *');
   if ('IntersectionObserver' in window) {
