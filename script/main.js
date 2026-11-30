@@ -185,28 +185,42 @@ document.addEventListener('DOMContentLoaded', function () {
       }, { passive: true });
     }
 
-    apps.forEach(function (app) {
+    apps.forEach(function (app, idx) {
       var screens = app.screens || [];
       var li = el('li', 'app-card');
+      li.style.setProperty('--i', idx);
       var thumb;
       if (screens.length) {
         thumb = el('button', 'app-thumb');
         thumb.type = 'button';
         thumb.setAttribute('aria-label', 'Open ' + app.name + ' gallery, ' + screens.length + (screens.length === 1 ? ' screen' : ' screens'));
         if (app.background) thumb.style.background = app.background;
+        var chrome = el('span', 'app-chrome');
+        chrome.setAttribute('aria-hidden', 'true');
+        chrome.appendChild(el('i')); chrome.appendChild(el('i')); chrome.appendChild(el('i'));
+        chrome.appendChild(el('em', '', app.name));
+        thumb.appendChild(chrome);
+        var shot = el('span', 'app-shot');
         var img = new Image();
         img.src = screens[0].image;
         img.alt = '';
         img.loading = 'lazy';
         img.decoding = 'async';
-        thumb.appendChild(img);
-        thumb.appendChild(el('span', 'app-count', screens.length + (screens.length === 1 ? ' screen' : ' screens')));
+        shot.appendChild(img);
+        var count = el('span', 'app-count');
+        count.innerHTML = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="m2.5 11 3.5-3.5 3 3 2-2 2.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+        count.appendChild(document.createTextNode(screens.length + (screens.length === 1 ? ' screen' : ' screens')));
+        shot.appendChild(count);
+        thumb.appendChild(shot);
         thumb.addEventListener('click', function () { openGallery(app, 0); });
       } else {
         thumb = el('div', 'app-thumb is-empty');
         thumb.appendChild(el('span', 'app-empty', 'Preview coming soon'));
       }
       var body = el('div', 'app-body');
+      var num = el('span', 'app-index', String(idx + 1).padStart(2, '0'));
+      num.setAttribute('aria-hidden', 'true');
+      body.appendChild(num);
       if (app.category) body.appendChild(el('p', 'app-cat', app.category));
       body.appendChild(el('h3', '', app.name));
       if (app.description) body.appendChild(el('p', 'app-desc', app.description));
@@ -216,8 +230,12 @@ document.addEventListener('DOMContentLoaded', function () {
         body.appendChild(tags);
       }
       if (screens.length) {
-        var open = el('button', 'app-open', 'View screens →');
+        var open = el('button', 'app-open', 'View screens');
         open.type = 'button';
+        var arrow = el('span');
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.innerHTML = '<svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        open.appendChild(arrow);
         open.addEventListener('click', function () { openGallery(app, 0); });
         body.appendChild(open);
       }
@@ -227,6 +245,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Closing card invites the next app project
     var next = el('li', 'app-card app-card-next');
+    next.style.setProperty('--i', apps.length);
+    next.appendChild(el('span', 'app-grid-bg'));
+    var plus = el('span', 'app-plus');
+    plus.setAttribute('aria-hidden', 'true');
+    plus.innerHTML = '<svg viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    next.appendChild(plus);
     next.appendChild(el('p', 'app-cat', 'Your app next'));
     next.appendChild(el('h3', '', 'Have an app in mind?'));
     next.appendChild(el('p', '', 'From clinic systems to booking platforms, we design and build apps that teams use every day.'));
@@ -234,5 +258,33 @@ document.addEventListener('DOMContentLoaded', function () {
     cta.href = '#contact';
     next.appendChild(cta);
     appsGrid.appendChild(next);
+
+    // Cards rise in one after another as the section scrolls into view
+    var cards = appsGrid.querySelectorAll('.app-card');
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      appsGrid.classList.add('is-ready');
+      var appsIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var card = entry.target;
+          card.classList.add('in');
+          appsIo.unobserve(card);
+          // After the entrance, switch to the quicker hover transitions
+          setTimeout(function () { card.classList.add('settled'); }, 1400 + (parseInt(card.style.getPropertyValue('--i'), 10) || 0) * 120);
+        });
+      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+      cards.forEach(function (c) { appsIo.observe(c); });
+    }
+
+    // Soft light follows the cursor across each card
+    if (finePointer && !reduceMotion) {
+      cards.forEach(function (card) {
+        card.addEventListener('pointermove', function (e) {
+          var r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+          card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+        });
+      });
+    }
   }
 });
