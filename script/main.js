@@ -48,6 +48,27 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Enquiry form: progress bar and completed-field markers (visual only)
+  if (form) {
+    var required = Array.prototype.slice.call(form.querySelectorAll('[required]'));
+    var bar = form.querySelector('.form-progress');
+    var updateProgress = function () {
+      var done = 0;
+      required.forEach(function (f) {
+        var ok = f.value.trim() !== '' && f.checkValidity();
+        if (ok) done++;
+        var wrap = f.closest('.field');
+        if (wrap) wrap.classList.toggle('done', ok);
+      });
+      if (bar) bar.style.setProperty('--fp', required.length ? done / required.length : 0);
+      form.querySelectorAll('select').forEach(function (sel) { sel.classList.toggle('is-empty', !sel.value); });
+    };
+    form.addEventListener('input', updateProgress);
+    form.addEventListener('change', updateProgress);
+    document.querySelectorAll('[data-plan]').forEach(function (b) { b.addEventListener('click', updateProgress); });
+    updateProgress();
+  }
+
   // Subtle reveal on scroll; content is visible if JS or observers are unavailable
   var targets = document.querySelectorAll('.section-head, .work-card, .service, .step, .plan, .about > *, .contact-grid > *');
   if ('IntersectionObserver' in window) {
