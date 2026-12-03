@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // Subtle reveal on scroll; content is visible if JS or observers are unavailable
-  var targets = document.querySelectorAll('.section-head, .work-card, .service, .step, .plan, .about > *, .contact-grid > *');
+  var targets = document.querySelectorAll('.section-head, .work-card, .service, .step, .plan, .about > *, .tm-stage, .contact-grid > *');
   if ('IntersectionObserver' in window) {
     targets.forEach(function (el) { el.classList.add('reveal'); });
     var io = new IntersectionObserver(function (entries) {
