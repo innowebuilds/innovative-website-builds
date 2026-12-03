@@ -46,6 +46,33 @@ document.addEventListener('DOMContentLoaded', function () {
         if (typeof fbq === 'function') fbq('track', 'Lead');
       } catch (e) { /* never block the form */ }
     });
+
+    // Save each enquiry in IWB CRM (Supabase) as a new pipeline lead, then
+    // continue the normal FormSubmit post, so email stays as a backup and the
+    // thank-you page still loads. A slow or failed CRM call never blocks it.
+    var sent = false;
+    form.addEventListener('submit', function (e) {
+      var url = form.getAttribute('data-crm-url');
+      var key = form.getAttribute('data-crm-key');
+      if (sent || !url || !key || !window.fetch) return;
+      e.preventDefault();
+      sent = true;
+      var lead = {};
+      ['name', 'email', 'phone', 'websiteType', 'budget', 'brief', '_honey'].forEach(function (n) {
+        var el = form.elements[n];
+        lead[n] = el ? el.value : '';
+      });
+      var done = false;
+      var go = function () { if (!done) { done = true; form.submit(); } };
+      setTimeout(go, 4000);
+      try {
+        fetch(url + '/rest/v1/rpc/submit_website_lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', apikey: key },
+          body: JSON.stringify({ lead: lead })
+        }).then(go, go);
+      } catch (err) { go(); }
+    });
   }
 
   // Enquiry form: progress bar and completed-field markers (visual only)
