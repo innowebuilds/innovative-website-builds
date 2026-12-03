@@ -47,15 +47,31 @@ document.addEventListener('DOMContentLoaded', function () {
       } catch (e) { /* never block the form */ }
     });
 
-    // Copy each enquiry into IWB CRM as a new lead. The normal FormSubmit
-    // post still runs, so email stays as a backup and the thank-you page loads.
-    form.addEventListener('submit', function () {
-      var crm = form.getAttribute('data-crm-endpoint');
-      if (!crm || crm.indexOf('https://') !== 0 || !window.fetch) return;
+    // Save each enquiry in IWB CRM (Supabase) as a new pipeline lead, then
+    // continue the normal FormSubmit post, so email stays as a backup and the
+    // thank-you page still loads. A slow or failed CRM call never blocks it.
+    var sent = false;
+    form.addEventListener('submit', function (e) {
+      var url = form.getAttribute('data-crm-url');
+      var key = form.getAttribute('data-crm-key');
+      if (sent || !url || !key || !window.fetch) return;
+      e.preventDefault();
+      sent = true;
+      var lead = {};
+      ['name', 'email', 'phone', 'websiteType', 'budget', 'brief', '_honey'].forEach(function (n) {
+        var el = form.elements[n];
+        lead[n] = el ? el.value : '';
+      });
+      var done = false;
+      var go = function () { if (!done) { done = true; form.submit(); } };
+      setTimeout(go, 4000);
       try {
-        fetch(crm, { method: 'POST', mode: 'no-cors', keepalive: true, body: new FormData(form) })
-          .catch(function () { /* email backup still goes out */ });
-      } catch (e) { /* never block the form */ }
+        fetch(url + '/rest/v1/rpc/submit_website_lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', apikey: key },
+          body: JSON.stringify({ lead: lead })
+        }).then(go, go);
+      } catch (err) { go(); }
     });
   }
 
