@@ -46,6 +46,17 @@ document.addEventListener('DOMContentLoaded', function () {
         if (typeof fbq === 'function') fbq('track', 'Lead');
       } catch (e) { /* never block the form */ }
     });
+
+    // Copy each enquiry into IWB CRM as a new lead. The normal FormSubmit
+    // post still runs, so email stays as a backup and the thank-you page loads.
+    form.addEventListener('submit', function () {
+      var crm = form.getAttribute('data-crm-endpoint');
+      if (!crm || crm.indexOf('https://') !== 0 || !window.fetch) return;
+      try {
+        fetch(crm, { method: 'POST', mode: 'no-cors', keepalive: true, body: new FormData(form) })
+          .catch(function () { /* email backup still goes out */ });
+      } catch (e) { /* never block the form */ }
+    });
   }
 
   // Enquiry form: progress bar and completed-field markers (visual only)
