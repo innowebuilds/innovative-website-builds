@@ -955,61 +955,66 @@ p { margin: 0; }
 }
 
 /* ==========================================================
-   Hero option A (design library H1 Split + H25 Fan of Cards)
-   Copy on the left, a fan of real client sites on the right
-   that deals out on load and rotates through on its own.
+   Hero option B (design library H2 Kinetic Typography + H10 Marquee)
+   Oversized headline rises in word by word; below it a tilted
+   3D runway of real client sites and app screens scrolls past.
    ========================================================== */
-.hero-a { text-align: left; }
-.hero-a .hero-glow { background: radial-gradient(ellipse 40% 52% at 26% 52%, rgba(8,16,32,.8) 0%, rgba(8,16,32,.45) 55%, rgba(8,16,32,0) 100%); }
-.hero-split { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 4vw, 64px); }
-.hero-a .hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
-.hero-a h1 { font-size: clamp(44px, 5.2vw, 80px); max-width: 14ch; margin: 0; }
-.hero-a .hero-canvas { -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 46%, #000 66%); mask-image: linear-gradient(90deg, transparent 0%, transparent 46%, #000 66%); }
-.hero-a .lede { margin: 26px 0 0; max-width: 46ch; }
-.hero-a .hero-actions { justify-content: flex-start; }
-
-.hero-fan { position: relative; height: clamp(360px, 36vw, 500px); perspective: 1400px; --spread: 1; }
-.hero-fan:hover { --spread: 1.25; }
-.hero-a .hero-copy { position: relative; z-index: 2; }
-.fan-card {
-  --pos: 0; --abs: 0;
-  position: absolute; left: 50%; top: 50%; width: min(92%, 560px); margin-left: calc(min(92%, 560px) / -2);
-  border-radius: 14px; overflow: hidden; background: #fff;
-  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 40px 80px -30px rgba(3,8,20,.85), 0 20px 50px -20px rgba(31,95,209,.45);
-  transform-origin: 50% 240%;
-  transform: translateY(-50%) rotateY(calc(var(--ry, 0) * 1deg)) rotateX(calc(var(--rx, 0) * 1deg)) rotate(calc(var(--pos) * 8deg * var(--spread))) translateZ(calc(var(--abs) * -60px)) scale(calc(1 - var(--abs) * .05));
-  z-index: calc(10 - var(--abs));
-  filter: brightness(calc(1 - var(--abs) * .14));
-  transition: transform .9s cubic-bezier(.2,.7,.2,1), filter .9s ease;
-  animation: fan-deal 1.2s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(.35s + var(--i) * .09s);
+.hero-b { flex-direction: column; justify-content: flex-end; padding-top: clamp(48px, 5vw, 72px); padding-bottom: 0; }
+.hero-b .hero-eyebrow { margin-bottom: 26px; }
+.hero-b .lede { margin-top: 22px; }
+.hero-b .hero-actions { margin-top: 32px; }
+.hero-b .hero-inner { padding-bottom: clamp(28px, 3vw, 44px); }
+.hero-b h1 { font-size: clamp(46px, 6.4vw, 98px); max-width: 16ch; line-height: .98; }
+.hero-b .hero-glow { background: radial-gradient(ellipse 44% 40% at 50% 38%, rgba(8,16,32,.8) 0%, rgba(8,16,32,.45) 55%, rgba(8,16,32,0) 100%); }
+.kinetic .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .02em .12em; margin-bottom: -.12em; }
+.kinetic .w > span { display: inline-block; transform: translateY(105%) rotate(4deg); transform-origin: 0 100%; animation: word-up 1s cubic-bezier(.2,.75,.2,1) forwards; animation-delay: calc(.15s + var(--w) * .085s); }
+@keyframes word-up { to { transform: none; } }
+.hero-b h1 em { background: none; animation: none; -webkit-background-clip: initial; background-clip: initial; color: inherit; }
+.hero-b h1 em .w > span {
+  background: linear-gradient(100deg, #6EA8FF 0%, #C9DCFF 35%, #7C9BFF 60%, #6EA8FF 100%);
+  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding-right: .06em;
+  animation: word-up 1s cubic-bezier(.2,.75,.2,1) forwards calc(.15s + var(--w) * .085s), shimmer 8s ease-in-out 1.6s infinite alternate;
 }
-@keyframes fan-deal { from { opacity: 0; transform: translateY(-10%) rotate(0deg) scale(.9); } to { opacity: 1; } }
-.fan-bar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: #F3F5F9; border-bottom: 1px solid #E4E8EF; }
-.fan-bar i { width: 8px; height: 8px; border-radius: 50%; background: #FF5F57; }
-.fan-bar i:nth-child(2) { background: #FEBC2E; }
-.fan-bar i:nth-child(3) { background: #28C840; }
-.fan-bar span { margin-left: 10px; flex: 1; max-width: 62%; height: 18px; padding: 0 10px; border-radius: 6px; background: #fff; border: 1px solid #E4E8EF; font: 500 10.5px/16px var(--sans); color: #6B7280; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.fan-card img { width: 100%; aspect-ratio: 1200 / 532; object-fit: cover; object-position: top center; }
-.fan-card[data-front]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 1.5px rgba(143,184,255,.7) inset; }
+.hero-b .lede, .hero-b .hero-actions, .hero-b .hero-eyebrow { animation: fade-up .9s cubic-bezier(.2,.7,.2,1) both; }
+.hero-b .hero-eyebrow { animation-delay: .05s; }
+.hero-b .lede { animation-delay: .75s; }
+.hero-b .hero-actions { animation-delay: .9s; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(18px); } }
 
-@media (max-width: 960px) {
-  .hero-split { grid-template-columns: 1fr; }
-  .hero-a { text-align: center; }
-  .hero-a .hero-copy { align-items: center; }
-  .hero-a h1 { margin: 0 auto; }
-  .hero-a .lede { margin: 24px auto 0; }
-  .hero-a .hero-actions { justify-content: center; }
-  .hero-a .hero-glow { background: radial-gradient(ellipse 60% 40% at 50% 34%, rgba(8,16,32,.8) 0%, rgba(8,16,32,.4) 60%, rgba(8,16,32,0) 100%); }
-  .hero-fan { height: clamp(240px, 62vw, 380px); margin-top: 8px; }
-  .hero-a .hero-canvas { -webkit-mask-image: none; mask-image: none; }
+.hero-marquee {
+  position: relative; width: 100%; height: clamp(200px, 19vw, 270px); overflow: hidden; flex-shrink: 0;
+  perspective: 1000px; perspective-origin: 50% 0%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  animation: fade-up 1.2s cubic-bezier(.2,.7,.2,1) 1s both;
 }
+.hero-marquee::after { content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 45%; pointer-events: none; background: linear-gradient(180deg, rgba(7,14,30,0), #070E1E); }
+.mq-plane { display: flex; flex-direction: column; gap: 16px; transform: rotateX(32deg) rotateZ(-3deg); transform-origin: 50% 0%; padding-top: 6px; }
+.mq-row { overflow: visible; }
+.mq-track { display: flex; gap: 18px; width: max-content; animation: mq-left 60s linear infinite; }
+.mq-right .mq-track { animation-name: mq-right; animation-duration: 70s; }
+.hero-marquee:hover .mq-track { animation-play-state: paused; }
+@keyframes mq-left { to { transform: translateX(-50%); } }
+@keyframes mq-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.mq-tile {
+  flex-shrink: 0; width: clamp(190px, 16vw, 250px); aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden;
+  background: #0E1A2B; border: 1px solid rgba(143,184,255,.22);
+  box-shadow: 0 24px 50px -24px rgba(3,8,20,.9), 0 0 40px -18px rgba(31,95,209,.55);
+}
+.mq-tile img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.hero-b .hero-canvas { -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 80%); mask-image: linear-gradient(180deg, #000 55%, transparent 80%); }
+
 @media (max-width: 600px) {
-  .fan-card { width: 86%; margin-left: -43%; border-radius: 10px; transform-origin: 50% 260%; }
-  .fan-bar { height: 22px; padding: 0 9px; gap: 4px; }
-  .fan-bar i { width: 6px; height: 6px; }
-  .fan-bar span { height: 14px; font-size: 8.5px; line-height: 12px; }
-  .hero-a .hero-actions { margin-top: 32px; }
+  .hero-b { padding-bottom: 0; }
+  .hero-b .hero-inner { padding-bottom: 28px; }
+  .hero-marquee { height: 190px; }
+  .mq-plane { gap: 12px; transform: rotateX(30deg) rotateZ(-4deg); }
+  .mq-track { gap: 12px; }
+  .mq-tile { width: 170px; border-radius: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fan-card { animation: none; transition: none; }
+  .kinetic .w > span, .hero-b h1 em .w > span { animation: none; transform: none; }
+  .hero-b .lede, .hero-b .hero-actions, .hero-b .hero-eyebrow, .hero-marquee { animation: none; }
+  .mq-track { animation: none; }
 }
