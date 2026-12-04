@@ -57,6 +57,8 @@ document.addEventListener('DOMContentLoaded', function () {
       if (sent || !url || !key || !window.fetch) return;
       e.preventDefault();
       sent = true;
+      var submitBtn = form.querySelector('.form-submit');
+      if (submitBtn) { submitBtn.classList.add('is-loading'); submitBtn.setAttribute('aria-busy', 'true'); }
       var lead = {};
       ['name', 'email', 'phone', 'websiteType', 'budget', 'brief', '_honey'].forEach(function (n) {
         var el = form.elements[n];
@@ -125,6 +127,17 @@ document.addEventListener('DOMContentLoaded', function () {
       card.addEventListener('pointerleave', function () {
         card.style.setProperty('--rx', '0deg');
         card.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
+  // Cursor spotlight on pricing, process and portfolio cards
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll('.plan-inner, .step-card, .work-card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
       });
     });
   }
@@ -281,8 +294,9 @@ document.addEventListener('DOMContentLoaded', function () {
     next.appendChild(el('p', 'app-cat', 'Your app next'));
     next.appendChild(el('h3', '', 'Have an app in mind?'));
     next.appendChild(el('p', '', 'From clinic systems to booking platforms, we design and build apps that teams use every day.'));
-    var cta = el('a', 'btn btn-primary', 'Start a project');
+    var cta = el('a', 'btn btn-primary btn-arrow');
     cta.href = '#contact';
+    cta.innerHTML = '<span class="btn-label">Start a project</span><span class="btn-chip" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
     next.appendChild(cta);
     appsGrid.appendChild(next);
 
