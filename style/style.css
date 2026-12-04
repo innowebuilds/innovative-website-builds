@@ -969,14 +969,15 @@ p { margin: 0; }
 .hero-a .hero-actions { justify-content: flex-start; }
 
 .hero-fan { position: relative; height: clamp(360px, 36vw, 500px); perspective: 1400px; --spread: 1; }
-.hero-fan:hover { --spread: 1.45; }
+.hero-fan:hover { --spread: 1.25; }
+.hero-a .hero-copy { position: relative; z-index: 2; }
 .fan-card {
   --pos: 0; --abs: 0;
-  position: absolute; left: 50%; top: 50%; width: min(96%, 580px); margin-left: calc(min(96%, 580px) / -2);
+  position: absolute; left: 50%; top: 50%; width: min(92%, 560px); margin-left: calc(min(92%, 560px) / -2);
   border-radius: 14px; overflow: hidden; background: #fff;
   box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 40px 80px -30px rgba(3,8,20,.85), 0 20px 50px -20px rgba(31,95,209,.45);
   transform-origin: 50% 240%;
-  transform: translateY(-50%) rotateY(calc(var(--ry, 0) * 1deg)) rotateX(calc(var(--rx, 0) * 1deg)) rotate(calc(var(--pos) * 9deg * var(--spread))) translateZ(calc(var(--abs) * -60px)) scale(calc(1 - var(--abs) * .05));
+  transform: translateY(-50%) rotateY(calc(var(--ry, 0) * 1deg)) rotateX(calc(var(--rx, 0) * 1deg)) rotate(calc(var(--pos) * 8deg * var(--spread))) translateZ(calc(var(--abs) * -60px)) scale(calc(1 - var(--abs) * .05));
   z-index: calc(10 - var(--abs));
   filter: brightness(calc(1 - var(--abs) * .14));
   transition: transform .9s cubic-bezier(.2,.7,.2,1), filter .9s ease;
