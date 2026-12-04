@@ -953,3 +953,63 @@ p { margin: 0; }
   .plan-inner::before, .work-card::before { animation: none; }
   .form-submit.is-loading .btn-chip::before { animation-duration: 2s; }
 }
+
+/* ==========================================================
+   Hero option A (design library H1 Split + H25 Fan of Cards)
+   Copy on the left, a fan of real client sites on the right
+   that deals out on load and rotates through on its own.
+   ========================================================== */
+.hero-a { text-align: left; }
+.hero-a .hero-glow { background: radial-gradient(ellipse 40% 52% at 26% 52%, rgba(8,16,32,.8) 0%, rgba(8,16,32,.45) 55%, rgba(8,16,32,0) 100%); }
+.hero-split { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 4vw, 64px); }
+.hero-a .hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
+.hero-a h1 { font-size: clamp(44px, 5.2vw, 80px); max-width: 14ch; margin: 0; }
+.hero-a .hero-canvas { -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 46%, #000 66%); mask-image: linear-gradient(90deg, transparent 0%, transparent 46%, #000 66%); }
+.hero-a .lede { margin: 26px 0 0; max-width: 46ch; }
+.hero-a .hero-actions { justify-content: flex-start; }
+
+.hero-fan { position: relative; height: clamp(360px, 36vw, 500px); perspective: 1400px; --spread: 1; }
+.hero-fan:hover { --spread: 1.25; }
+.hero-a .hero-copy { position: relative; z-index: 2; }
+.fan-card {
+  --pos: 0; --abs: 0;
+  position: absolute; left: 50%; top: 50%; width: min(92%, 560px); margin-left: calc(min(92%, 560px) / -2);
+  border-radius: 14px; overflow: hidden; background: #fff;
+  box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 40px 80px -30px rgba(3,8,20,.85), 0 20px 50px -20px rgba(31,95,209,.45);
+  transform-origin: 50% 240%;
+  transform: translateY(-50%) rotateY(calc(var(--ry, 0) * 1deg)) rotateX(calc(var(--rx, 0) * 1deg)) rotate(calc(var(--pos) * 8deg * var(--spread))) translateZ(calc(var(--abs) * -60px)) scale(calc(1 - var(--abs) * .05));
+  z-index: calc(10 - var(--abs));
+  filter: brightness(calc(1 - var(--abs) * .14));
+  transition: transform .9s cubic-bezier(.2,.7,.2,1), filter .9s ease;
+  animation: fan-deal 1.2s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(.35s + var(--i) * .09s);
+}
+@keyframes fan-deal { from { opacity: 0; transform: translateY(-10%) rotate(0deg) scale(.9); } to { opacity: 1; } }
+.fan-bar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: #F3F5F9; border-bottom: 1px solid #E4E8EF; }
+.fan-bar i { width: 8px; height: 8px; border-radius: 50%; background: #FF5F57; }
+.fan-bar i:nth-child(2) { background: #FEBC2E; }
+.fan-bar i:nth-child(3) { background: #28C840; }
+.fan-bar span { margin-left: 10px; flex: 1; max-width: 62%; height: 18px; padding: 0 10px; border-radius: 6px; background: #fff; border: 1px solid #E4E8EF; font: 500 10.5px/16px var(--sans); color: #6B7280; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fan-card img { width: 100%; aspect-ratio: 1200 / 532; object-fit: cover; object-position: top center; }
+.fan-card[data-front]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 1.5px rgba(143,184,255,.7) inset; }
+
+@media (max-width: 960px) {
+  .hero-split { grid-template-columns: 1fr; }
+  .hero-a { text-align: center; }
+  .hero-a .hero-copy { align-items: center; }
+  .hero-a h1 { margin: 0 auto; }
+  .hero-a .lede { margin: 24px auto 0; }
+  .hero-a .hero-actions { justify-content: center; }
+  .hero-a .hero-glow { background: radial-gradient(ellipse 60% 40% at 50% 34%, rgba(8,16,32,.8) 0%, rgba(8,16,32,.4) 60%, rgba(8,16,32,0) 100%); }
+  .hero-fan { height: clamp(240px, 62vw, 380px); margin-top: 8px; }
+  .hero-a .hero-canvas { -webkit-mask-image: none; mask-image: none; }
+}
+@media (max-width: 600px) {
+  .fan-card { width: 86%; margin-left: -43%; border-radius: 10px; transform-origin: 50% 260%; }
+  .fan-bar { height: 22px; padding: 0 9px; gap: 4px; }
+  .fan-bar i { width: 6px; height: 6px; }
+  .fan-bar span { height: 14px; font-size: 8.5px; line-height: 12px; }
+  .hero-a .hero-actions { margin-top: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fan-card { animation: none; transition: none; }
+}
